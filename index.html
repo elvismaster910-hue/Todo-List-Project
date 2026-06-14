@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="this">
+  <input type="text" class="todo name-todo" placeholder="Enter your todo">
+  <input type="date" class="due-date date-todo">
+  <button class="add-todo-button" onclick="
+  addTodo()
+  displayTodo()
+  ">Add</button>
+</div>
+</body>
+  <div class="para content"></div>
+  <script>
+    let todolist = [
+      { name: 'watch youtube', Date: '06/09/2026' },
+      { name: 'make dinner', Date: '08/22/2026' },
+      { name: 'do assignment', Date: '06/22/2026' }
+    ];
+    displayTodo()
+    function displayTodo(){
+    let todoListHTML='';
+    for (let i = 0; i < todolist.length; i++) {
+    let todoObject=todolist[i];
+    todoListHTML +=`<div>${todoObject.name} </div><div>${todoObject.Date}</div> <button onclick="todolist.splice(${i},1)
+      displayTodo()
+      " class="delete-todo-button">Delete</button>`;
+  }
+  document.querySelector('.para').innerHTML=todoListHTML;
+}
+function savetodo(){
+  localStorage.setItem('todosave',JSON.stringify(todoListHTML))
+}
+function addTodo(){
+  let todoname=document.querySelector('.todo').value;
+  let todoDate=document.querySelector('.due-date').value;
+  let todo3={name:todoname,Date:todoDate};
+  todolist.push(todo3);
+  document.querySelector('.todo').value='';
+  document.querySelector('.due-date').value='';
+}
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+body{
+    font-family: aria;
+}
+.content,.this{
+    display: grid;
+    grid-template-columns: 200px 200px 100px;
+    column-gap: 20px;
+    row-gap: 20px;
+    align-items: center;
+}
+.this{
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+.name-todo,.date-todo{
+    font-size: 15px;
+    padding: 6px;
+}
+.add-todo-button{
+    background-color: green;
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+    color: white;
+}
+.delete-todo-button{
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+    color: white;
+    background-color: red;
+    padding: 6px 0px;
+
+}
